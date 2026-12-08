@@ -46,4 +46,5 @@ The continuous-integration workflow `.github/workflows/ci.yml` runs steps 0, 1, 
 The Lean files were compiled with `lake build` on the pinned toolchain and Mathlib commit inside a container on the
 author's machine, with module paths mapped to an existing project (`ShearLens.X` → `<project>.Lensing.X`); build log
 and axiom audit: `logs/lean_build.log`, `logs/lean_audit.log`. The standalone project in `lean/` is the same source
-with its own `lakefile.toml`; its first CI run is the check that it builds as published.
+with its own `lakefile.toml`; it also builds as published on GitHub's runner (CI run 48168826028, commit 35eefea:
+`lean` job, including the hardening checks and the axiom audit, in 5 min 20 s; `certificates` job in 48 s).
