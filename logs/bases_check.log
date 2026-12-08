@@ -1,0 +1,11 @@
+M= 1 gamma=0.5 images=4 (+2) collapse residual=1.97e-31  Tischler graph = ladder: True  ==> OK
+M= 2 gamma=0.57735026919 images=9 (+4) collapse residual=3.94e-31  Tischler graph = ladder: True  ==> OK
+M= 3 gamma=0.633795939622 images=14 (+6) collapse residual=3.83e-26  Tischler graph = ladder: True  ==> OK
+M= 4 gamma=0.676979188923 images=19 (+8) collapse residual=2.19e-25  Tischler graph = ladder: True  ==> OK
+M= 5 gamma=0.711068188036 images=24 (+10) collapse residual=1.58e-30  Tischler graph = ladder: True  ==> OK
+M= 6 gamma=0.738657348867 images=29 (+12) collapse residual=8.61e-30  Tischler graph = ladder: True  ==> OK
+M= 7 gamma=0.761441657407 images=34 (+14) collapse residual=2.3e-29  Tischler graph = ladder: True  ==> OK
+M= 8 gamma=0.780574624166 images=39 (+16) collapse residual=9.5e-29  Tischler graph = ladder: True  ==> OK
+M= 9 gamma=0.79686823103 images=44 (+18) collapse residual=6.41e-28  Tischler graph = ladder: True  ==> OK
+M=10 gamma=0.810910495248 images=49 (+20) collapse residual=2.92e-27  Tischler graph = ladder: True  ==> OK
+ALL OK

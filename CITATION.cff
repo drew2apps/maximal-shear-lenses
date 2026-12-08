@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use these lenses or proofs, please cite them as below."
+title: "Maximal point lenses with external shear: explicit lenses attaining 5N - 1 images"
+type: software
+authors:
+  - family-names: Carlson
+    given-names: Drew
+    orcid: "https://orcid.org/0009-0002-2198-2181"
+repository-code: "https://github.com/drew2apps/maximal-shear-lenses"
+license: Apache-2.0
+abstract: >-
+  Explicit gravitational lenses of N point masses with external shear that attain the An-Evans maximum of 5N - 1
+  images: an exact two-mass lens with a complete Lean 4 / Mathlib proof that it has exactly 9 images, an exact
+  three-mass lens over Q(sqrt 13), interval-arithmetic certificates for N = 1..45, and the identification of these
+  lenses with critically fixed anti-rational maps.
+keywords:
+  - gravitational lensing
+  - point lenses
+  - external shear
+  - Lean 4
+  - interval arithmetic
+  - anti-rational maps

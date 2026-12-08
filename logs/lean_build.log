@@ -1,0 +1,5 @@
+# lake build of ShearLens.ExactBinary, ExactBinaryChecks and scripts/Audit.lean (module paths mapped to <project>.Lensing.*)
+# Lean v4.33.1, Mathlib 0df444a360eaa60ab8c11dca51a86af692955474, 2026-12-08 UTC
+Build completed successfully (8708 jobs).
+build exit 0
+warnings: 0 (harness summary)

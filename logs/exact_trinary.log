@@ -1,0 +1,6 @@
+1. closed form vs numerical base: max difference 5.73e-26
+2. r' numerator = (81*sqrt(13) + 324) * claimed factorisation, remainder 0
+3. real stationary point c = 2 sqrt((4+sqrt13)/3): r(c) - c simplifies to 0
+4. complex stationary points: max |r(c) - conj c| = 2.58e-101
+5. r∘r fixed-point polynomial: factor degrees [2, 2, 2, 2, 4, 4]; roots that are images 14, roots that are not 2
+EXACT M=3 LENS: OK (14 images)

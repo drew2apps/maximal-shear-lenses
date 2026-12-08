@@ -1,0 +1,46 @@
+N=  1 images=  4 (+2/-2)  unique=True disjoint=True mass_clear=True  min_sv=1.0  min_dist=0.816  ==> CERTIFIED 5N-1
+N=  2 images=  9 (+4/-5)  unique=True disjoint=True mass_clear=True  min_sv=9.95e-5  min_dist=0.0001  ==> CERTIFIED 5N-1
+N=  3 images= 14 (+6/-8)  unique=True disjoint=True mass_clear=True  min_sv=9.72e-5  min_dist=0.0001  ==> CERTIFIED 5N-1
+N=  4 images= 19 (+8/-11)  unique=True disjoint=True mass_clear=True  min_sv=0.000377  min_dist=0.0001  ==> CERTIFIED 5N-1
+N=  5 images= 24 (+10/-14)  unique=True disjoint=True mass_clear=True  min_sv=0.000103  min_dist=0.0001  ==> CERTIFIED 5N-1
+N=  6 images= 29 (+12/-17)  unique=True disjoint=True mass_clear=True  min_sv=0.000101  min_dist=0.0001  ==> CERTIFIED 5N-1
+N=  7 images= 34 (+14/-20)  unique=True disjoint=True mass_clear=True  min_sv=0.000373  min_dist=0.0001  ==> CERTIFIED 5N-1
+N=  8 images= 39 (+16/-23)  unique=True disjoint=True mass_clear=True  min_sv=0.000115  min_dist=0.0001  ==> CERTIFIED 5N-1
+N=  9 images= 44 (+18/-26)  unique=True disjoint=True mass_clear=True  min_sv=0.000112  min_dist=0.0001  ==> CERTIFIED 5N-1
+N= 10 images= 49 (+20/-29)  unique=True disjoint=True mass_clear=True  min_sv=0.000352  min_dist=0.0001  ==> CERTIFIED 5N-1
+N= 11 images= 54 (+22/-32)  unique=True disjoint=True mass_clear=True  min_sv=0.000129  min_dist=0.0001  ==> CERTIFIED 5N-1
+N= 12 images= 59 (+24/-35)  unique=True disjoint=True mass_clear=True  min_sv=0.000126  min_dist=0.0001  ==> CERTIFIED 5N-1
+N= 13 images= 64 (+26/-38)  unique=True disjoint=True mass_clear=True  min_sv=0.000368  min_dist=0.0001  ==> CERTIFIED 5N-1
+N= 14 images= 69 (+28/-41)  unique=True disjoint=True mass_clear=True  min_sv=0.00015  min_dist=0.0001  ==> CERTIFIED 5N-1
+N= 15 images= 74 (+30/-44)  unique=True disjoint=True mass_clear=True  min_sv=0.000146  min_dist=0.0001  ==> CERTIFIED 5N-1
+N= 16 images= 79 (+32/-47)  unique=True disjoint=True mass_clear=True  min_sv=0.000315  min_dist=0.0001  ==> CERTIFIED 5N-1
+N= 17 images= 84 (+34/-50)  unique=True disjoint=True mass_clear=True  min_sv=0.000146  min_dist=0.0001  ==> CERTIFIED 5N-1
+N= 18 images= 89 (+36/-53)  unique=True disjoint=True mass_clear=True  min_sv=0.000142  min_dist=0.0001  ==> CERTIFIED 5N-1
+N= 19 images= 94 (+38/-56)  unique=True disjoint=True mass_clear=True  min_sv=0.000366  min_dist=0.0001  ==> CERTIFIED 5N-1
+N= 20 images= 99 (+40/-59)  unique=True disjoint=True mass_clear=True  min_sv=0.000185  min_dist=0.0001  ==> CERTIFIED 5N-1
+N= 21 images=104 (+42/-62)  unique=True disjoint=True mass_clear=True  min_sv=0.000181  min_dist=0.0001  ==> CERTIFIED 5N-1
+N= 22 images=109 (+44/-65)  unique=True disjoint=True mass_clear=True  min_sv=0.000359  min_dist=0.0001  ==> CERTIFIED 5N-1
+N= 23 images=114 (+46/-68)  unique=True disjoint=True mass_clear=True  min_sv=0.000201  min_dist=0.0001  ==> CERTIFIED 5N-1
+N= 24 images=119 (+48/-71)  unique=True disjoint=True mass_clear=True  min_sv=0.000196  min_dist=0.0001  ==> CERTIFIED 5N-1
+N= 25 images=124 (+50/-74)  unique=True disjoint=True mass_clear=True  min_sv=0.000365  min_dist=0.0001  ==> CERTIFIED 5N-1
+N= 26 images=129 (+52/-77)  unique=True disjoint=True mass_clear=True  min_sv=0.000221  min_dist=0.0001  ==> CERTIFIED 5N-1
+N= 27 images=134 (+54/-80)  unique=True disjoint=True mass_clear=True  min_sv=0.000216  min_dist=0.0001  ==> CERTIFIED 5N-1
+N= 28 images=139 (+56/-83)  unique=True disjoint=True mass_clear=True  min_sv=0.00036  min_dist=0.0001  ==> CERTIFIED 5N-1
+N= 29 images=144 (+58/-86)  unique=True disjoint=True mass_clear=True  min_sv=0.000237  min_dist=0.0001  ==> CERTIFIED 5N-1
+N= 30 images=149 (+60/-89)  unique=True disjoint=True mass_clear=True  min_sv=0.000231  min_dist=0.0001  ==> CERTIFIED 5N-1
+N= 31 images=154 (+62/-92)  unique=True disjoint=True mass_clear=True  min_sv=0.000365  min_dist=0.0001  ==> CERTIFIED 5N-1
+N= 32 images=159 (+64/-95)  unique=True disjoint=True mass_clear=True  min_sv=0.000257  min_dist=0.0001  ==> CERTIFIED 5N-1
+N= 33 images=164 (+66/-98)  unique=True disjoint=True mass_clear=True  min_sv=0.000251  min_dist=0.0001  ==> CERTIFIED 5N-1
+N= 34 images=169 (+68/-101)  unique=True disjoint=True mass_clear=True  min_sv=0.000345  min_dist=0.0001  ==> CERTIFIED 5N-1
+N= 35 images=174 (+70/-104)  unique=True disjoint=True mass_clear=True  min_sv=0.000261  min_dist=0.0001  ==> CERTIFIED 5N-1
+N= 36 images=179 (+72/-107)  unique=True disjoint=True mass_clear=True  min_sv=0.000255  min_dist=0.0001  ==> CERTIFIED 5N-1
+N= 37 images=184 (+74/-110)  unique=True disjoint=True mass_clear=True  min_sv=0.000365  min_dist=0.0001  ==> CERTIFIED 5N-1
+N= 38 images=189 (+76/-113)  unique=True disjoint=True mass_clear=True  min_sv=0.000293  min_dist=0.0001  ==> CERTIFIED 5N-1
+N= 39 images=194 (+78/-116)  unique=True disjoint=True mass_clear=True  min_sv=0.000286  min_dist=0.0001  ==> CERTIFIED 5N-1
+N= 40 images=199 (+80/-119)  unique=True disjoint=True mass_clear=True  min_sv=0.000349  min_dist=0.0001  ==> CERTIFIED 5N-1
+N= 41 images=204 (+82/-122)  unique=True disjoint=True mass_clear=True  min_sv=0.000299  min_dist=0.0001  ==> CERTIFIED 5N-1
+N= 42 images=209 (+84/-125)  unique=True disjoint=True mass_clear=True  min_sv=0.000292  min_dist=0.0001  ==> CERTIFIED 5N-1
+N= 43 images=214 (+86/-128)  unique=True disjoint=True mass_clear=True  min_sv=0.000364  min_dist=0.0001  ==> CERTIFIED 5N-1
+N= 44 images=219 (+88/-131)  unique=True disjoint=True mass_clear=True  min_sv=0.000329  min_dist=0.0001  ==> CERTIFIED 5N-1
+N= 45 images=224 (+90/-134)  unique=True disjoint=True mass_clear=True  min_sv=0.000321  min_dist=0.0001  ==> CERTIFIED 5N-1
+ALL CERTIFIED

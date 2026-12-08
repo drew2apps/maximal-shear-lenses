@@ -1,0 +1,65 @@
+name: CI
+# Every push and pull request: the manifest, the certificates, the negative tests, the exact M = 3 lens, the Lean
+# build of the exact binary lens, the generated Lean file and the axiom audit. Actions pinned by commit hash.
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  certificates:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
+        with:
+          python-version: '3.12'
+      - name: Python packages (pinned)
+        run: pip install -r requirements.txt
+      - name: Manifest (every file hashed, none unlisted)
+        run: python3 -I -B code/check_manifest.py
+      - name: Certificates N = 1..45 (interval Krawczyk from exact rationals)
+        timeout-minutes: 30
+        run: python3 -I -B code/verify_certificates.py
+      - name: Forged certificates are refused
+        run: python3 -I -B code/test_verifier_negative.py
+      - name: Exact M = 3 lens
+        timeout-minutes: 15
+        run: python3 -I -B code/exact_trinary.py
+      - name: The Lean file is what its generator writes
+        working-directory: lean
+        run: |
+          python3 -I -B gen/gen_exact_binary.py "$RUNNER_TEMP/E.lean"
+          cmp "$RUNNER_TEMP/E.lean" ShearLens/ExactBinary.lean
+
+  lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+      - uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee # v1
+        timeout-minutes: 60
+        with:
+          lake-package-directory: lean
+      - name: Hardening checks (forged certificates, sensitivity)
+        working-directory: lean
+        run: lake build ShearLens.ExactBinaryChecks
+      - name: Axiom audit (every declaration; standard axioms only, no sorry)
+        working-directory: lean
+        shell: bash
+        run: |
+          set -o pipefail
+          python3 -I -B scripts/gen_audit.py
+          git diff --exit-code scripts/Audit.lean
+          lake env lean scripts/Audit.lean | tee "$RUNNER_TEMP/audit.txt"
+          python3 -I -B scripts/check_audit.py "$RUNNER_TEMP/audit.txt"
