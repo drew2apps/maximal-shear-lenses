@@ -10,8 +10,10 @@ What is here, by strength of evidence (full table: [LEDGER.md](LEDGER.md)):
 |---|---|
 | **Exact binary lens.** Unit masses at ±a, a² = √3/2, shear γ = 1/√3, source 0: the lens equation has **exactly 9 = 5·2 − 1 solutions**, listed in closed form; 4 of them are the stationary points of the lens map. | Lean 4 + Mathlib, kernel-checked, standard axioms only ([lean/](lean/)). The proof computes the whole solution set; it does not use the An–Evans bound. |
 | **Certified maximal lenses for N = 1 … 45.** For each N an explicit lens (positive rational masses, 0 < γ < 1, source 0) with 5N − 1 images. | Interval-arithmetic Krawczyk certificates from exact rational data, checked by an independent verifier ([code/verify_certificates.py](code/verify_certificates.py)); "exactly" uses the An–Evans upper bound. |
-| **Exact collapsed lens with three masses** in ℚ(√13): γ = (4+√13)/12, 14 images. | Exact algebra (sympy) plus 100-digit numerics ([code/exact_trinary.py](code/exact_trinary.py)). |
-| **Collapsed lenses = critically fixed anti-rational maps.** The maximal lenses used here have every stationary point as an image; their Tischler graphs are dual to the graph Γ_M (a path plus two adjacent apexes), checked for M ≤ 10, and a proof sketch via circle packings (Lodge–Luo–Mukherjee) would give a collapsed maximal lens for every M. | Computation (M ≤ 10) + unrefereed proof sketch ([notes/COLLAPSED_LENSES.md](notes/COLLAPSED_LENSES.md)). |
+| **Exact collapsed lens with three masses** in ℚ(√13): γ = (4+√13)/12, exactly 14 images. | Exact algebra over ℚ(√13) shows every stationary point is an image ([code/exact_trinary.py](code/exact_trinary.py)); the count follows from a Lefschetz argument for collapsed lenses ([notes/COLLAPSED_LENSES.md](notes/COLLAPSED_LENSES.md) §2). |
+| **Collapsed lenses = critically fixed anti-rational maps.** A lens whose stationary points are all images has exactly 5M − 1 images. The base lenses' Tischler graphs are dual to the graph Γ_M (a path plus two adjacent apexes), checked for M ≤ 10; a written argument via circle packings (Lodge–Luo–Mukherjee) and symmetry gives a collapsed maximal lens with positive masses for every M. | Computation (M ≤ 10) + written, unrefereed argument ([notes/COLLAPSED_LENSES.md](notes/COLLAPSED_LENSES.md)). |
+
+| **Certified benchmark for microlensing codes.** 38 lens/source cases (planet, planet + moon, two planets, binary star + planet with shear, two maximal lenses), sources up to 10⁻¹⁰ from caustics: complete image sets, parities and magnification enclosures. | Every root of the exact image polynomial certified and classified ([data/benchmark/](data/benchmark/), [code/certified_images.py](code/certified_images.py)). |
 
 **Prior work.** That 5N − 1 is attained for every N (0 < γ < 1, positive masses) was proved by Lee & Makarov
 (arXiv:1411.3415, Props 6.4–6.5) by quasiconformal surgery, without explicit lenses. The upper bound is An & Evans
@@ -24,11 +26,13 @@ circle packings. See [notes/RESULTS.md](notes/RESULTS.md) for the full account a
 
 ```
 README.md  LEDGER.md  REPRODUCE.md  LICENSE  CITATION.cff  MANIFEST.sha256
-code/      search (lensimg, lensinsert, sweep), independent verifier, negative tests, base-lens checks, exact M=3 lens
-data/      collapsed_bases.json (base lenses M = 1..15), maximal_lenses.json (N = 1..45)
-lean/      Lean 4 project: ShearLens/ExactBinary.lean (generated, with its generator in lean/gen/), checks, audit
+code/      search (lensimg, lensinsert, sweep, search_bases), independent verifier, negative tests, base-lens checks,
+           exact M=3 lens, certified image solver and benchmark
+data/      collapsed_bases.json (base lenses M = 1..15), maximal_lenses.json (N = 1..45), benchmark/ (formats: data/README.md)
+lean/      Lean 4 project: ShearLens/ExactBinary.lean (generated, with its generator in lean/gen/), Jacobian.lean, checks, audit
 logs/      sweep, verifier, base checks, Lean build and axiom audit
-notes/     RESULTS.md (the research note), COLLAPSED_LENSES.md (critically fixed maps, Γ_M, proof sketch)
+notes/     RESULTS.md (the research note), COLLAPSED_LENSES.md (collapsed ⇒ maximal; critically fixed maps; Theorem D)
+paper/     main.tex, main.pdf (draft)
 ```
 
 ## Quick check

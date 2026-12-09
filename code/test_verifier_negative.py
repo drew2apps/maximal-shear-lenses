@@ -25,6 +25,9 @@ def forgeries(rec):
     r = copy.deepcopy(rec); r['gamma'] = shift(r['gamma'], '1e-3'); out.append(('shear changed by 1e-3', r))
     r = copy.deepcopy(rec); r['masses'][0] = str(-Fr(r['masses'][0])); out.append(('a mass made negative', r))
     r = copy.deepcopy(rec); r['source'] = ['0.01', '0']; out.append(('source moved to 0.01', r))
+    r = copy.deepcopy(rec); r['gamma'] = '1.5'; out.append(('shear set to 1.5 (outside (0,1))', r))
+    r = copy.deepcopy(rec); r['positions'] = r['positions'][:-1]; out.append(('a position dropped', r))
+    r = copy.deepcopy(rec); r['positions'][-1] = r['positions'][0]; out.append(('two masses at one point', r))
     r = copy.deepcopy(rec); r['images'][-1] = [r['positions'][0][0], r['positions'][0][1]]
     out.append(('an image replaced by a mass position', r))
     return out

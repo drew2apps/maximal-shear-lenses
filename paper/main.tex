@@ -1,0 +1,360 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\usepackage{booktabs}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Chat}{\widehat{\mathbb{C}}}
+\newcommand{\conj}[1]{\overline{#1}}
+
+\title{Explicit maximal point lenses with external shear:\\ exact, certified and formally verified examples}
+\author{Drew Carlson\thanks{ORCID 0009-0002-2198-2181. Code, data and Lean proofs:
+\url{https://github.com/drew2apps/maximal-shear-lenses}.}}
+\date{Draft, 8 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A gravitational lens made of $N$ point masses with external shear $\gamma$ produces at most $5N-1$ images of a point
+source (An and Evans, 2006), and Lee and Makarov showed by quasiconformal surgery that the bound is attained for every
+$N$. We give explicit lenses that attain it. For $N=2$, unit masses at $\pm(3/4)^{1/4}$ with shear $1/\sqrt3$ and the
+source at the origin have exactly nine images, given in closed form; a complete proof, which computes the whole solution
+set and does not use the upper bound, is checked by the Lean~4 kernel with Mathlib. For $N=3$ we give a lens over
+$\Q(\sqrt{13})$ with exactly fourteen images. For $N\le 45$ we give lenses with rational data whose $5N-1$ images are
+certified by interval arithmetic. All these lenses are \emph{collapsed}: every critical point of the lens map is an image.
+We show that a collapsed lens is maximal and that collapsed lenses are exactly the critically fixed anti-rational maps
+in lens form. Using the classification of critically fixed anti-rational maps by plane graphs and a symmetric
+realisation theorem of Geyer, we show, assuming the cited results, that the map attached to the graph ``path plus two adjacent apexes'' is a
+collapsed lens with positive masses for every $N$. This argument has not yet been checked by a specialist.
+\end{abstract}
+
+\section{Introduction}
+
+A lens of $N$ point masses $m_j>0$ at $z_j\in\C$, with external shear $\gamma\in\R$ and no convergence, maps the lens
+plane to the source plane by
+\begin{equation}\label{eq:lens}
+  w \;=\; z-\gamma\conj z-\sum_{j=1}^N \frac{m_j}{\conj z-\conj{z_j}} .
+\end{equation}
+The images of a point source $w$ are the solutions $z$ of \eqref{eq:lens}. Conjugating, they are the solutions of
+\begin{equation}\label{eq:fixed}
+  \conj z = r(z),\qquad r(z)=\conj w+\gamma z+\sum_{j=1}^N\frac{m_j}{z-z_j},
+\end{equation}
+that is, the finite fixed points of the anti-rational map $f(z)=\conj{r(z)}$ of degree $N+1$ (for $\gamma\ne0$).
+Khavinson and Neumann~\cite{KN06} bounded the number of solutions of such equations, which gives at most $5N$ images
+with shear, and An and Evans~\cite{AE06} improved this to $5N-1$. Lee and Makarov~\cite{LM14} proved that the bound
+$5N-1$ is attained for every $N$, with positive masses and $0<\gamma<1$, by a construction with quasiconformal surgery on
+a thin ellipse packed with disks; their lenses are not explicit. Without shear, the maximal number $5N-5$ is attained by
+Rhie's lenses~\cite{Rhie03}, and Sète, Luce and Liesen~\cite{SLL15} showed how to create images by adding small masses.
+
+\paragraph{Results.} We give explicit lenses attaining $5N-1$, with proofs a reader can check mechanically, and explain
+where they come from.
+\begin{itemize}
+\item An exact two-mass lens with exactly nine images, proved in Lean (Theorem~\ref{thm:binary}).
+\item An exact three-mass lens over $\Q(\sqrt{13})$ with exactly fourteen images (Theorem~\ref{thm:three}).
+\item Lenses with rational data for $N=1,\dots,45$ whose $5N-1$ images are certified by interval arithmetic
+  (Theorem~\ref{thm:cert}).
+\item A collapsed lens (all critical points are images) is maximal (Proposition~\ref{prop:collapsed}). Collapsed
+  lenses are the critically fixed anti-rational maps in lens form, and those of a specific family of plane graphs give
+  positive-mass lenses for every $N$ (Theorem~\ref{thm:D}). Its proof uses the classification of critically fixed
+  anti-rational maps~\cite{LLM22,Geyer} and Geyer's symmetric realisation theorem, and has not yet been checked by a
+  specialist; the explicit results above do not depend on it.
+\end{itemize}
+Without shear, maximal lenses (with $5N-5$ images) were related to critically fixed anti-rational maps by
+McKay~\cite{McKay}. He showed that each maximal lensing map is quasiconformally conjugate near its Julia set to a
+critically fixed map, and so has a Tischler graph, and he constructed new examples. He left open which graphs come
+from lensing maps, the difficulty being the signs of the residues, i.e.\ the masses. With shear, our collapsed lenses
+are critically fixed on the nose, and the symmetry of our graphs settles the signs.
+
+\section{Collapsed lenses are maximal}
+
+For $\gamma\ne0$, $\infty$ is a simple pole of $r$ and so not a critical point; a rational map of degree $N+1$ has
+$2(N+1)-2=2N$ critical points counted with multiplicity, so these are the $2N$ zeros (with multiplicity) of the
+numerator of $r'$, which has degree exactly $2N$. We call them \emph{stationary points}.
+
+\begin{definition}
+A lens is \emph{collapsed} (for the source $w$) if every stationary point $c$ is an image: $r(c)=\conj c$.
+Equivalently $f=\conj r$ fixes each of its critical points, i.e.\ $f$ is \emph{critically fixed}.
+\end{definition}
+
+\begin{proposition}\label{prop:collapsed}
+Let $\gamma\ne0$, and suppose the $2N$ stationary points are simple and are all images. Then $0<|\gamma|<1$ and the lens
+has exactly $5N-1$ images: $2N$ of positive parity (the stationary points) and $3N-1$ of negative parity.
+\end{proposition}
+
+\begin{proof}
+$f$ is postcritically finite and every critical point is a superattracting fixed point, so $f$ is hyperbolic. Any other
+fixed point is repelling: an attracting or parabolic fixed point attracts a critical point, which would not then be
+fixed, and a hyperbolic map has no neutral cycles at all (every critical point is attracted to an attracting cycle,
+so by the Fatou--Sullivan classification there are no rotation domains, Cremer or parabolic cycles; this holds for
+anti-rational maps as for rational ones, e.g.\ by passing to the second iterate, which is rational). In particular $\infty$, whose multiplier has modulus
+$1/|\gamma|$, is repelling, so $|\gamma|<1$. Near a fixed point $z_0$ write $f(z)\approx z_0+\conj{a(z-z_0)}$; the
+real derivative has eigenvalues $\pm|a|$, so the fixed-point index is the sign of $\det(I-Df)=1-|a|^2$: $+1$ at
+attracting and $-1$ at repelling fixed points. An orientation-reversing map of the sphere of degree $d$ has Lefschetz
+number $1-d$. With $d=N+1$ and $2N$ attracting fixed points, the number of repelling ones is $3N$, so $f$ has $5N$ fixed
+points on $\Chat$. One of them is $\infty$ and none is a pole of $r$ (poles map to $\infty$), which leaves $5N-1$
+images. The Jacobian of \eqref{eq:lens} at an image is $1-|r'(z)|^2$, so attracting fixed points are the positive
+images.
+\end{proof}
+
+This is the counting argument of~\cite{KN06,AE06} in the equality case. It turns maximality of a collapsed lens into a
+finite algebraic condition.
+
+\section{An exact binary lens}
+
+\begin{theorem}[kernel-checked in Lean]\label{thm:binary}
+Let $s=\sqrt3$, $\gamma=s/3=1/\sqrt3$ and $a^2=s/2$. The lens with unit masses at $\pm a$, shear $\gamma$ and source
+$w=0$ has exactly nine images,
+\[
+  \pm\frac{3+s}{2},\qquad \pm i\,\frac{3-s}{2},\qquad 0,\qquad \frac{s}{2}\,(\pm1\pm i)\quad\text{(four points)}.
+\]
+The stationary points of $r$ are the first four; $r'(0)=-s$ and $r'=s$ at the last four. The Jacobian determinant of the
+lens map is $+1$ at four images and $-2$ at five.
+\end{theorem}
+
+\begin{proof}[Proof outline]
+Here $r(z)=\gamma z+2z/(z^2-a^2)$. If $\conj z=r(z)$ then also $z=r(\conj z)$, since $r$ has real coefficients.
+Clearing denominators in $\conj z\,(z^2-a^2)=(\gamma(z^2-a^2)+2)z$ and $z(\conj z^2-a^2)=(\gamma(\conj z^2-a^2)+2)\conj z$
+and eliminating $\conj z$ gives, after using $s^2=3$ and $a^2=s/2$,
+\[
+  \tfrac29 z^9-\tfrac{2s}{3}z^7-\tfrac{3s}{2}z^3-\tfrac98 z \;=\;\tfrac29\prod_{k=1}^9(z-z_k)=0,
+\]
+where $z_1,\dots,z_9$ are the nine points above. Conversely each $z_k$ satisfies \eqref{eq:fixed}, and the nine are
+distinct. The derivative values follow from $r'(z)=\gamma-2(z^2+a^2)/(z^2-a^2)^2$.
+
+The proof is formalised in Lean~4 with Mathlib (\texttt{lean/ShearLens/ExactBinary.lean} in the repository). The
+polynomial identities are found by an untrusted generator and re-checked by Lean's \texttt{ring}. The main statements are
+that the solution set of \eqref{eq:lens} away from $\pm a$ equals $\{z_1,\dots,z_9\}$, that the nine points are distinct,
+and that the set has cardinality $9$. A further file proves that $1-|r'|^2$ is the determinant of the real Fréchet
+derivative of the lens map. All declarations depend only on the standard axioms (\texttt{propext},
+\texttt{Classical.choice}, \texttt{Quot.sound}), and continuous integration rebuilds and audits them. The upper bound
+of~\cite{AE06} is not used.
+\end{proof}
+
+\section{An exact lens with three masses}
+
+\begin{theorem}\label{thm:three}
+Let $t=\sqrt{13}$, $\gamma=(4+t)/12$, $m=(10+4t)/27$ and $x^2=(16+4t)/9$. The lens with a unit mass at $0$, masses $m$ at
+$\pm x$, shear $\gamma$ and source $0$ is collapsed and has exactly $14=5\cdot3-1$ images.
+\end{theorem}
+
+\begin{proof}
+Here $r(z)=\gamma z+1/z+2mz/(z^2-x^2)$. Over $\Q(t)$ the numerator of $r'$ factors as a nonzero constant times
+\[
+  \Bigl(z^2-\tfrac{4(4+t)}{3}\Bigr)\,q(z),\qquad q(z)=z^4+\tfrac{8t-32}{3}z^2+\tfrac{16}{9},
+\]
+and is squarefree: $r$ has six simple stationary points. (The two real roots differ from the roots of $q$, which are
+not real by the discriminant computed below, and the four roots of $q$ are distinct because $w^2+\frac{8t-32}{3}w+
+\frac{16}{9}$ has two distinct non-zero roots.) For the real ones $c=\pm2\sqrt{(4+t)/3}$ one checks $r(c)=c$
+directly. For a root $c$ of $q$, $w=c^2$ is a root of $w^2+\frac{8t-32}{3}w+\frac{16}{9}$, whose discriminant
+$\frac{1792-512t}{9}$ is negative, so the two roots are complex conjugates with product $16/9$; thus $|c|^2=4/3$ and
+$\conj c=4/(3c)$. Moreover, as an identity of rational functions over $\Q(t)$,
+\[
+  r(z)-\frac{4}{3z}=\frac{(4+t)\,q(z)}{12\,z\,(z^2-x^2)},
+\]
+so $r(c)=4/(3c)=\conj c$. Every stationary point is
+an image, and Proposition~\ref{prop:collapsed} gives exactly $14$ images; the upper bound of~\cite{AE06} is not
+used. (The repository script
+\texttt{code/exact\_trinary.py} carries out these computations in exact arithmetic.)
+\end{proof}
+
+\begin{remark}
+The fixed-point equation of $r\circ r$ has degree $16$ here; fourteen roots are the images and the other two,
+$\pm1.5784\ldots$, form a real $2$-cycle of $r$. For four or more masses we found no small algebraic expression for the
+shear of the collapsed lens: there is no integer relation of degree at most $16$ with coefficients at most $10^6$ for
+$\gamma_4=0.67697918892\ldots$, computed to $150$ digits (integer-relation search with mpmath's \texttt{findpoly},
+which uses PSLQ).
+\end{remark}
+
+\section{Collapsed lenses for every \texorpdfstring{$N$}{N}}
+
+In this section $M$ denotes the number of masses of a collapsed lens (in Section~\ref{sec:cert} it is the size of the
+base lens from which lenses with $N\ge M$ masses are built). For $M=1$ the collapsed lens is the Chang--Refsdal lens
+with $\gamma=1/2$, which has four images.
+
+Let $\Gamma_M$ be the plane graph with vertices $v_1,\dots,v_M$ forming a path and two apexes $A,B$, each joined to every
+$v_i$ and to each other: $M+2$ vertices, $3M$ edges, $2M$ triangular faces. It is simple and $2$-connected ($\Gamma_2$ is
+$K_4$, and for $M\ge3$ it is a triangulation). Lodge, Luo and Mukherjee~\cite[Thm~1.1]{LLM22} (see also
+Geyer~\cite{Geyer}) prove that each simple $2$-connected plane graph $\Gamma$ with $d+1$ vertices determines a
+critically fixed anti-rational map $R_\Gamma$ of degree $d$, unique up to Möbius conjugacy, whose Tischler graph $T$
+is dual to $\Gamma$. Here $T$ is the union of the fixed internal rays of the superattracting basins; its vertices are
+the fixed points, and the repelling ones have degree $2$. The duality is as follows: the faces of $T$ correspond to the
+vertices of $\Gamma$, the critical points to the faces of $\Gamma$, and the repelling fixed points to the edges of
+$\Gamma$, one on the arc of $T$ crossing that edge. We use two further facts from Geyer's paper (arXiv:2006.10788v4).
+\begin{itemize}
+\item[(G1)] \cite[Thm~4.3]{Geyer}: every face $U$ of $T$ is a Jordan domain that $R$ maps anti-conformally onto
+  $\Chat\setminus\conj U$, and a critical point of multiplicity $m$ is a vertex of $T$ of degree $m+2$.
+\item[(G2)] \cite[Thm~5.14, Cor.~3.10]{Geyer}: for an unobstructed Tischler graph with at least three vertices, the map
+  can be chosen symmetric under the symmetry group of the graph. Each symmetry is then realised by a Möbius or
+  anti-Möbius map that commutes with $R$ and acts on $T$ as the given symmetry.
+\end{itemize}
+We also use Kerékjártó's theorem~\cite{Ker19,CK94}: an orientation-reversing involution of a closed disk is
+topologically conjugate to a reflection. In particular its fixed set is an arc whose two endpoints are its only fixed
+points on the boundary circle.
+
+\begin{theorem}\label{thm:D}
+Let $M\ge2$. Assume (G1), (G2) and the classification~\cite{LLM22}. Then $R_{\Gamma_M}$ is Möbius conjugate to
+$z\mapsto\conj{r(z)}$ with $r(z)=\gamma z+\sum_{j=1}^M m_j/(z-x_j)$, $0<\gamma<1$, $x_j$ real and distinct, and every
+$m_j>0$. By Proposition~\ref{prop:collapsed} this is a collapsed lens with source $0$ and exactly $5M-1$ images.
+\end{theorem}
+
+\noindent\emph{Status.} The proof below is complete given the cited theorems. It has not yet been checked by a
+specialist in anti-holomorphic dynamics, and that is the check that matters most before the result is relied on. The
+certified lenses of Section~\ref{sec:cert} do not depend on it.
+
+\begin{proof}
+Write $R=R_{\Gamma_M}$, $d=M+1$, and let $p_e$ be the repelling fixed point of an edge $e$ of $\Gamma_M$ and $c_F$ the
+critical point of a face $F$.
+
+\emph{Simple critical points.} Every face of $\Gamma_M$ is a triangle, so every critical point is a vertex of $T$ of
+degree $3$. By (G1) it has multiplicity $1$. There are $2M=2d-2$ of them, one per face.
+
+\emph{Hypotheses of (G2).} By \cite[Thm~5.9]{Geyer}, $T$ is obstructed exactly when two distinct faces share two
+edges, that is, when the dual graph has two vertices joined by two edges. $\Gamma_M$ is simple, so $T$ is unobstructed.
+It has $2M$ critical and $3M$ repelling vertices, well over three.
+
+\emph{Symmetries.} Let $\sigma_1$ be the orientation-reversing symmetry of $\Gamma_M$ that swaps $A$ and $B$ and fixes
+every $v_i$, and $\sigma_2$ the one that fixes $A$ and $B$ and reverses the path. They commute, and both fix the edge
+$AB$. By (G2) we may take $R$ to commute with anti-Möbius maps $\psi_1,\psi_2$ acting on $T$ as $\sigma_1,\sigma_2$.
+Then $\psi_i^2$ and $\psi_1\psi_2\psi_1^{-1}\psi_2^{-1}$ are Möbius maps commuting with $R$ that fix every critical
+point (at least four points), so they are the identity. Both $\psi_i$ fix $p_{AB}$, so they are reflections in two
+circles through $p_{AB}$, and since they commute the circles are orthogonal.
+
+\emph{Normal form.} Conjugate so that $p_{AB}=\infty$, $\psi_1(z)=\conj z$ and $\psi_2(z)=-\conj z$; a real
+translation does the last step without disturbing the first. Since $\infty$ is a repelling fixed point that is not
+critical, $R=\conj r$ with $r(z)=\gamma z+\beta+\sum_j m_j/(z-x_j)$, $\gamma\ne0$, $|\gamma|<1$, and simple poles $x_j$.
+Commuting with $\psi_1$ makes the coefficients of $r$ real. Commuting with $\psi_2$ makes $r$ odd, so $\beta=0$.
+
+\emph{One pole per path face.} The point $\infty=p_{AB}$ is a repelling fixed point, a vertex of $T$ of degree $2$ on
+the arc that crosses the edge $AB$, so exactly two faces of $T$ meet there: $U_A$ and $U_B$, dual to the endpoints of
+$AB$. Hence $\infty\notin\conj{U_{v_j}}$ for every $j$. By (G1), $R$ maps each $U_{v_j}$ bijectively onto
+$\Chat\setminus\conj{U_{v_j}}\ni\infty$, so each $U_{v_j}$ contains exactly one preimage of $\infty$. These are $M$
+distinct points. With $\infty$ itself they make up the $d=M+1$ preimages of $\infty$, so they are the poles: one pole
+$x_j$ in each $U_{v_j}$, and none in $U_A$ or $U_B$. Because $\psi_1$ maps $U_{v_j}$ to $U_{\sigma_1(v_j)}=U_{v_j}$, it
+maps $x_j$ to itself, so $x_j\in\R$.
+
+\emph{The real line.} $\R\cup\{\infty\}=\operatorname{Fix}\psi_1$. The faces $U_A,U_B$ are swapped by $\psi_1$, so they
+contain no real point. Each closure $\conj{U_{v_j}}$ is a closed disk (Schoenflies) invariant under $\psi_1$. By
+Kerékjártó's theorem, $\operatorname{Fix}\psi_1\cap\conj{U_{v_j}}$ is an arc $\alpha_j$ whose endpoints are the two fixed
+points of $\psi_1$ on $\partial U_{v_j}$. Those are the vertices of $T$ on $\partial U_{v_j}$ that $\sigma_1$ fixes.
+For $1<j<M$ they are $p_{v_{j-1}v_j}$ and $p_{v_jv_{j+1}}$. For $j=1$ they are $c_{ABv_1}=:E_-$ and $p_{v_1v_2}$. For
+$j=M$ they are $p_{v_{M-1}v_M}$ and $c_{ABv_M}=:E_+$. An arc of $T$ that $\psi_1$ maps to itself with both endpoints
+fixed is fixed pointwise, since an involution of an interval that fixes its endpoints is the identity. The rays from
+$E_\pm$ to $p_{AB}$ are such arcs. Hence
+\[
+  C=[\infty,E_-]\cup\alpha_1\cup\alpha_2\cup\dots\cup\alpha_M\cup[E_+,\infty]
+\]
+is a Jordan curve contained in the circle $\operatorname{Fix}\psi_1$, so it is all of it. Since $x_j\in\alpha_j$,
+replacing $z$ by $-z$ if necessary gives $E_-<x_1<\dots<x_M<E_+$. The real critical points are those fixed by
+$\psi_1$, i.e.\ those of faces fixed by $\sigma_1$, and these are only $E_\pm$.
+
+\emph{Signs.} The ray of $T$ from $E_+$ to $\infty$ is a fixed internal ray, so $R$, and hence $r$, maps it
+homeomorphically onto itself fixing both ends. Thus $r$ is increasing on $(E_+,\infty)$ and $r(x)\to+\infty$ as
+$x\to+\infty$, which gives $\gamma>0$. Since $r'$ has no zero on $(E_+,\infty)$, we get $r'>0$ there. The critical point
+$E_+$ is simple and $r$ has no other critical point on $(x_M,\infty)$, so $r'<0$ on $(x_M,E_+)$. Then $r$ decreases from
+$\lim_{x\downarrow x_M}r(x)$ to $r(E_+)=E_+$, so the limit is $+\infty$ and $m_M>0$. On each interval $(x_j,x_{j+1})$
+there is no critical point, so $r$ is monotone there. Its limits are $\operatorname{sign}(m_j)\cdot\infty$ at $x_j^+$
+and $-\operatorname{sign}(m_{j+1})\cdot\infty$ at $x_{j+1}^-$, and a monotone function with infinite limits at both ends
+has limits of opposite signs, so $m_j$ and $m_{j+1}$ have the same sign. By induction every $m_j>0$. Finally
+Proposition~\ref{prop:collapsed} applies, since the critical points are simple and fixed.
+\end{proof}
+
+For $M\le10$, the collapsed collinear lenses computed in Section~\ref{sec:cert} are numerically consistent with this
+structure. Their three fixed internal rays per stationary point land at repelling fixed points, each landing point
+receives exactly two rays, and the resulting graph is the planar dual of $\Gamma_M$; the order on the real axis is as
+in the proof. Theorem~\ref{thm:D} therefore gives, subject to the status note above, a second proof of the
+Lee--Makarov theorem, and it identifies for every $N$ a specific maximal lens: the critically fixed map of
+$\Gamma_N$. In the shear-free setting McKay~\cite{McKay} showed that every maximal lensing map has a Tischler graph and
+asked which cubic Tischler graphs come from lensing maps, the obstacle being the signs of the residues. The argument
+above settles the signs for the symmetric family $\Gamma_M$ in the sheared setting. The same strategy may apply to
+other graphs with a reflection symmetry fixing an edge.
+
+\section{Certified lenses for \texorpdfstring{$N\le45$}{N <= 45}}\label{sec:cert}
+
+\begin{theorem}[computer-certified]\label{thm:cert}
+For each $N=1,\dots,45$ the lens recorded in the repository (rational masses $m_j>0$, rational $0<\gamma<1$, source $0$)
+has at least $5N-1$ distinct images, $2N$ of positive and $3N-1$ of negative parity. Together with the upper bound
+of An and Evans~\cite{AE06}, which we quote and do not re-prove, it has exactly $5N-1$.
+\end{theorem}
+
+The proof is computer-assisted. Each image is enclosed in a box of radius $10^{-13}$, and the interval Krawczyk operator
+maps each box into its interior. The computation uses outward-rounded interval arithmetic (mpmath 1.3.0, 60 digits; pins in the repository's
+\texttt{REPRODUCE.md}) with the data read as exact rationals. Each box therefore contains a unique solution. The boxes are disjoint, avoid the masses, and the Jacobian has
+constant sign on each. The verifier shares no code with the search, enforces the hypotheses ($0<\gamma<1$, positive
+masses), and refuses forged certificates. The smallest Jacobian singular value is about $2\times10^{-4}$ and the smallest
+image separation about $9\times10^{-5}$, so the margins are about $10^9$ box radii.
+
+\paragraph{Construction.} For $M=1,\dots,15$ we computed collapsed collinear lenses symmetric about both axes, with
+shears $\gamma_M=0.5,\ 0.577,\ 0.634,\ 0.677,\ 0.711,\ \dots,\ 0.859$; numerically $1-\gamma_M\approx0.6/\sqrt M$.
+For $N$ we take $M=\lceil N/3\rceil$ and add $k=N-M$ masses $\varepsilon=10^{-8}$ simultaneously next to $k$ of the
+$2M$ stationary images (Remark~\ref{rem:insert}).
+
+\begin{remark}[how the starting points were found]\label{rem:insert}
+Theorem~\ref{thm:cert} is proved by the certificates alone. The following describes only how the lenses were found.
+Near a simple stationary image $c_i$ of the base, put $z=p_i+\sqrt\varepsilon\,v$. To leading order the equation is
+$\conj v=1/v$, the Einstein ring of the small mass. It is perturbed by a cubic term $\sqrt\varepsilon\,(r''(c_i)/2)\,
+\conj v^{\,2}$ and by the source offset $\delta_i$ that the rest of the lens produces at $p_i$. Sète, Luce and
+Liesen~\cite[Thm~2.1]{SLL15} show that a single small mass placed suitably near a positive image of a lens with shear
+creates five new images. In the window $|\delta_i|<\kappa\,\varepsilon|r''(c_i)|$ the ring breaks into exactly six
+non-degenerate images, which replace the one at $c_i$. The inserted masses perturb one another's offsets by
+$O(\varepsilon)$, which is the size of that window, so we solve for all positions jointly by fixed-point iteration.
+Inserting the masses one at a time fails, because the stationary points created next to a new mass lie at distance
+about $\varepsilon^{1/3}$. A quantitative version (a contraction argument with explicit constants) would give maximal
+non-collapsed lenses for every $N\in[M,3M]$ from one collapsed base. We have not written it out, and nothing here
+depends on it.
+\end{remark}
+
+\section{Open questions}
+
+\begin{enumerate}
+\item Independent checking of Theorem~\ref{thm:D} by a specialist, in particular that (G2) applies to the dual of
+  $\Gamma_M$ in the form used.
+\item A quantitative version of the simultaneous insertion of Remark~\ref{rem:insert}.
+\item The asymptotics of $\gamma_M$ and of the mass distribution as $M\to\infty$. Numerically the masses are close to
+  $1-x^2/a^2$ on an interval, with nearly tangent neighbours, suggesting a continuum limit.
+\item With convergence $\kappa>1$ the insertion mechanism fails, since small masses act as negative masses. Is $5N-1$
+  attained there for $N\ge2$?
+\end{enumerate}
+
+\paragraph{Data availability.} Code, data, certificates, logs and the Lean development are at
+\url{https://github.com/drew2apps/maximal-shear-lenses}. A ledger file there states the evidence for every claim.
+
+\paragraph{Acknowledgements.} The searches, certificates, Lean proofs and drafts were developed with the assistance of
+Claude (Anthropic), an AI system, under the author's direction. The author is responsible for the content.
+
+\begin{thebibliography}{99}
+\bibitem{AE06} J.~H.~An and N.~W.~Evans, The Chang--Refsdal lens revisited, \emph{Mon.\ Not.\ R.\ Astron.\ Soc.}
+  \textbf{369} (2006) 317--334.
+\bibitem{Geyer} L.~Geyer, Classification of critically fixed anti-rational maps, arXiv:2006.10788 (version 4; theorem
+  numbers refer to it).
+\bibitem{Ker19} B.~von Ker\'ekj\'art\'o, \"Uber die periodischen Transformationen der Kreisscheibe und der
+  Kugelfl\"ache, \emph{Math.\ Ann.} \textbf{80} (1919) 36--38.
+\bibitem{CK94} A.~Constantin and B.~Kolev, The theorem of Ker\'ekj\'art\'o on periodic homeomorphisms of the disc and
+  the sphere, \emph{Enseign.\ Math.} \textbf{40} (1994) 193--204.
+\bibitem{KN06} D.~Khavinson and G.~Neumann, On the number of zeros of certain rational harmonic functions,
+  \emph{Proc.\ Amer.\ Math.\ Soc.} \textbf{134} (2006) 1077--1085.
+\bibitem{LM14} S.-Y.~Lee and N.~Makarov, Sharpness of connectivity bounds for quadrature domains, arXiv:1411.3415.
+\bibitem{LLM22} R.~Lodge, Y.~Luo and S.~Mukherjee, Circle packings, kissing reflection groups and critically fixed
+  anti-rational maps, \emph{Forum Math.\ Sigma} \textbf{10} (2022) e3.
+\bibitem{McKay} C.~M.~McKay, \emph{Critically fixed anti-rational maps, Tischler graphs, and their applications},
+  PhD thesis, Montana State University, 2022.
+\bibitem{Rhie03} S.~H.~Rhie, $n$-point gravitational lenses with $5(n-1)$ images, arXiv:astro-ph/0305166.
+\bibitem{SLL15} O.~Sète, R.~Luce and J.~Liesen, Creating images by adding masses to gravitational point lenses,
+  \emph{Gen.\ Relativ.\ Gravit.} \textbf{47} (2015) 42.
+\end{thebibliography}
+
+\end{document}

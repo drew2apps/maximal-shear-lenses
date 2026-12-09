@@ -6,6 +6,7 @@ Independent of the search code: it trusts nothing but the data file and mpmath's
 Input  : per N: gamma, masses, positions, source, approximate image centres. All numbers are decimal strings
          and are read as EXACT rationals: the lens certified is the one with exactly these rational parameters.
 Lens   : w = z - gamma*conj(z) - sum_j m_j / (conj(z) - conj(z_j)),  gamma, m_j > 0 rational.
+Checks : 0 < gamma < 1, every m_j > 0, as many positions as masses, no two masses at one point (else refused).
 Claim  : the source w has at least 5N-1 distinct images, 2N of positive and 3N-1 of negative parity.
          With the upper bound 5N-1 (An & Evans 2006, Sec. 8) it has exactly 5N-1.
 Method : for each approximate image c, the box X = c +/- R (R = 10^-13, rational) is enclosed in an
@@ -48,8 +49,20 @@ def disjoint(A, B): return A.b < B.a or B.b < A.a
 
 def certify_lens(rec, R=Fr(1, 10**13)):
     g = Ival(rec['gamma']); wre = Ival(rec['source'][0]); wim = Ival(rec['source'][1])
-    if not (Fr(rec['gamma']) > 0 and all(Fr(m) > 0 for m in rec['masses'])):
-        return False, dict(N=len(rec['masses']), certified=False, reason='non-positive gamma or mass'), []
+    # hypotheses of the claim, enforced here rather than assumed of the data
+    reason = None
+    if not (0 < Fr(rec['gamma']) < 1):
+        reason = 'shear not in (0, 1)'
+    elif len(rec['masses']) != len(rec['positions']) or len(rec['masses']) == 0:
+        reason = 'masses and positions differ in number, or no mass'
+    elif not all(Fr(m) > 0 for m in rec['masses']):
+        reason = 'a mass is not positive'
+    elif len({(Fr(p[0]), Fr(p[1])) for p in rec['positions']}) != len(rec['positions']):
+        reason = 'two masses at the same position'
+    elif any(len(p) != 2 for p in rec['positions']) or len(rec['source']) != 2:
+        reason = 'malformed position or source'
+    if reason:
+        return False, dict(N=len(rec['masses']), certified=False, reason=reason), []
     ms = [(Ival(m), Ival(p[0]), Ival(p[1])) for m, p in zip(rec['masses'], rec['positions'])]
     out = []; boxes = []
     for cx, cy in rec['images']:

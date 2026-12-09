@@ -19,7 +19,9 @@ the sign of a is irrelevant). Put g = s/3 = 1/√3 and, for complex z,
   (`Set.ncard`), i.e. 5N − 1 with N = 2.
 * `deriv1`…`deriv9`: with r(z) = g z + 1/(z−a) + 1/(z+a) and `rDeriv` its derivative (`hasDerivAt_rMap`),
   r′(zₖ) = 0 for k = 1..4, r′(z₅) = −s, r′(zₖ) = s for k = 6..9. `jac1`…`jac9`: 1 − |r′(zₖ)|² is 1 for k = 1..4
-  and −2 for k = 5..9 (the Jacobian of the lens map; 4 positive and 5 negative images).
+  and −2 for k = 5..9. `realJac_eq` (`ShearLens/Jacobian.lean`): for real g, a and z ≠ ±a, the determinant of the
+  real Fréchet derivative of `lensMap` at z (the lens map as a map ℝ² → ℝ²) equals 1 − |r′(z)|²; `realJac_images`:
+  it is +1 at z₁..z₄ and −2 at z₅..z₉ (4 positive and 5 negative images).
 * `hyps_satisfiable`: some s, a satisfy the hypotheses (s = √3, a = √(√3/2)), so the theorems are not vacuous.
 
 `lensMap` divides by z̄ ∓ a; Lean's x/0 = 0 convention is excluded by the explicit hypotheses z ≠ ±a.
@@ -27,7 +29,7 @@ the sign of a is irrelevant). Put g = s/3 = 1/√3 and, for complex z,
 ## Trust
 
 * `sorry`: none. `native_decide`: not used. Axioms: `propext`, `Classical.choice`, `Quot.sound` for every
-  declaration (`scripts/gen_audit.py` lists all 65; `scripts/check_audit.py` checks the log; `../logs/lean_audit.log`).
+  declaration (`scripts/gen_audit.py` lists all 69; `scripts/check_audit.py` checks the log; `../logs/lean_audit.log`).
 * The generator is untrusted: it only supplies the coefficients of `linear_combination`, which `ring` re-checks.
 * `ShearLens/ExactBinaryChecks.lean`: a forged certificate (one coefficient changed) is rejected
   (`fail_if_success`); with shear 1/2 the point z₁ is not an image; the count is neither 8 nor 10; all four positive

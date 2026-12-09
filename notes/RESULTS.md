@@ -25,7 +25,8 @@ at ±a, shear γ and source 0 has exactly nine images,
   ±(3+s)/2,  ±i(3−s)/2,  0,  (s/2)(±1 ± i),
 
 and these are distinct. The derivative r′ vanishes at the first four (so every stationary point of r is an image),
-equals −s at 0 and s at the last four; the Jacobian 1 − |r′|² is +1 at four images and −2 at five.
+equals −s at 0 and s at the last four; the Jacobian determinant of the lens map (proved in Lean to equal 1 − |r′|²)
+is +1 at four images and −2 at five.
 *Proof in Lean 4 / Mathlib* (`lean/ShearLens/ExactBinary.lean`): eliminating z̄ from z̄ = r(z) and z = r(z̄) gives
 a degree-9 polynomial that factors as (2/9)·∏(z − zₖ) over the nine points (certificates found by a generator and
 re-checked by `ring`); conversely each point satisfies the equation. The proof does not use the An–Evans bound.
@@ -46,9 +47,11 @@ spaced like nearly touching disks. For N, take the base with M = ⌈N/3⌉ masse
 simultaneously at k of its 2M stationary images (Lemma 4). Every lens of Theorem 2 is certified directly, so
 Theorem 2 does not depend on Lemma 4.
 
-**Proposition 3 (exact M = 3) [A].** γ = (4 + √13)/12, a unit mass at 0 and masses (10 + 4√13)/27 at ±x with
+**Proposition 3 (exact M = 3) [A + Proposition 5].** γ = (4 + √13)/12, a unit mass at 0 and masses (10 + 4√13)/27 at ±x with
 x² = (16 + 4√13)/9, source 0: a collapsed lens with exactly 14 = 5·3 − 1 images. The stationary points are
-±2√((4+√13)/3) and the roots of z⁴ + ((8√13 − 32)/3) z² + 16/9; the fixed-point polynomial of r∘r has degree 16,
+±2√((4+√13)/3) and the roots c of q(z) = z⁴ + ((8√13 − 32)/3) z² + 16/9; these have |c|² = 4/3, and
+r(z) − 4/(3z) = (4+√13) q(z) / (12 z (z² − x²)), so r(c) = 4/(3c) = c̄ exactly; the count then follows from
+Proposition 5; the fixed-point polynomial of r∘r has degree 16,
 whose two extra roots ±1.5784… form a real 2-cycle of r. For M ≥ 4 no low-degree algebraic expression was found.
 
 **Lemma 4 (simultaneous insertion) [S].** Suppose a lens with M masses has 5M − 1 non-degenerate images of w, and
@@ -62,15 +65,21 @@ images persist because they are non-degenerate. Inserting the masses one at a ti
 points created next to a new ε-mass sit at distance ~ε^{1/3} with source values ~ε^{1/3}, outside the next window.
 *Corollary.* A collapsed maximal M-lens yields maximal lenses for every N ∈ [M, 3M].
 
-**Claim 5 (collapsed lenses for every M) [S].** The collapsed lenses are exactly lens-form *critically fixed
-anti-rational maps* f = conj(r). For M ≤ 10 their Tischler graphs are dual to Γ_M (a path on M vertices plus two
-adjacent apexes joined to every path vertex) [N]. Using the classification of critically fixed anti-rational maps by
-plane graphs (Lodge–Luo–Mukherjee 2022) and the symmetries of Γ_M, the critically fixed map of Γ_M can be put in
-lens form with 0 < γ < 1 and positive masses, and by a Lefschetz count it has exactly 5M − 1 finite fixed points.
-This would give a second, circle-packing proof of the Lee–Makarov theorem, with an identified lens for each N. In the
-shear-free setting, maximal lenses were related to critically fixed maps and Tischler graphs by McKay (2022), who left
-the positivity of the masses as the open difficulty; the symmetry of Γ_M is what settles positivity here. Details
-and the two steps that are not yet written out: [COLLAPSED_LENSES.md](COLLAPSED_LENSES.md).
+**Proposition 5 (collapsed implies maximal) [S, short].** A lens with shear γ ≠ 0 whose 2N stationary points are simple
+and are all images has exactly 5N − 1 images (and 0 < |γ| < 1): the map f = conj(r) is then critically fixed and
+hyperbolic, and the Lefschetz count gives 3N repelling fixed points besides the 2N critical ones, one of them ∞.
+This is the Khavinson–Neumann counting argument in the equality case; it proves Proposition 3's count.
+
+**Theorem 6 (collapsed lenses for every M) [S].** For every M ≥ 2 the critically fixed anti-rational map of the plane
+graph Γ_M (a path on M vertices plus two adjacent apexes joined to every path vertex; Lodge–Luo–Mukherjee 2022) is
+conjugate to a lens map with 0 < γ < 1 and positive masses on a line, hence (Proposition 5) a collapsed maximal lens.
+The proof uses Geyer's symmetric realisation theorem to make the map commute with a reflection, the face structure
+of its Tischler graph to place one pole in each path-vertex face on the real axis, and a monotonicity argument along
+the real axis for the signs of the masses. For M ≤ 10 the numerical base lenses have exactly this structure (their
+Tischler graphs are dual to Γ_M). In the shear-free setting maximal lenses were related to critically fixed maps by
+McKay (2022), who left the positivity of the masses as the open difficulty. This gives a second proof of the
+Lee–Makarov theorem, with an identified lens for each N. Full proof and what a referee should check:
+[COLLAPSED_LENSES.md](COLLAPSED_LENSES.md).
 
 ## 3. Over-focused lenses (κ > 1)
 
@@ -90,7 +99,7 @@ removes images (3 or 1 were observed instead of a gain). Whether 5N − 1 is att
 
 ## 5. Open
 
-1. Write out the equivariance and real-line order steps of Claim 5 (then it is a theorem for every M).
+1. Referee-level checking of Theorem 6 (the use of Geyer's Thm 5.14 and the real-line order argument).
 2. A rigorous write-up of Lemma 4 (only needed for the explicit N ∈ [M, 3M] construction).
 3. Kernel-checked certificates for N ≥ 3 (interval enclosures in Lean), or the exact M = 3 lens in Lean.
 4. Closed forms or asymptotics of γ_M (1 − γ_M ≈ 0.6/√M numerically).

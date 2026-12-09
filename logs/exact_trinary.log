@@ -1,6 +1,7 @@
-1. closed form vs numerical base: max difference 5.73e-26
-2. r' numerator = (81*sqrt(13) + 324) * claimed factorisation, remainder 0
-3. real stationary point c = 2 sqrt((4+sqrt13)/3): r(c) - c simplifies to 0
-4. complex stationary points: max |r(c) - conj c| = 2.58e-101
-5. r∘r fixed-point polynomial: factor degrees [2, 2, 2, 2, 4, 4]; roots that are images 14, roots that are not 2
-EXACT M=3 LENS: OK (14 images)
+0. closed form vs numerical base in data/: max difference 5.73e-26
+1. r' numerator = (81*sqrt(13) + 324) * (z^2 - 4(4+sqrt13)/3) * q(z), remainder 0; squarefree: True; degree 6
+2. real critical points: r(c) - c = 0
+3. discriminant of the w-quadratic = 1792/9 - 512*sqrt(13)/9 (negative: True); numerator of r(z) - 4/(3z) = (9*sqrt(13) + 36) * q(z), remainder 0; denominator 108*z*(z**2 - 16/9 - 4*sqrt(13)/9)
+   => all 6 critical points of conj(r) are fixed; by the Lefschetz count above: exactly 14 images
+4. cross-check: r∘r fixed-point polynomial factors of degree [2, 2, 2, 2, 4, 4]; images 14, non-images 2
+EXACT M=3 LENS: OK (exactly 14 images)

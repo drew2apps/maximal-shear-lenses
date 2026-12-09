@@ -1,0 +1,38 @@
+VBMicrolensing 5.7
+Part 1: benchmark cases without shear
+  planet_resonant    far from caustics          n= 3 certified 1.59887691944  VBM 1.59887691944  rel.diff -1.39e-16
+  planet_resonant    caustic(phi=0.7) +1e-6     n= 5 certified 19811.1652851  VBM 19811.1652851  rel.diff +1.70e-12
+  planet_resonant    caustic(phi=0.7) -1e-6     n= 3 certified 356.760799378  VBM 356.760799378  rel.diff +2.25e-14
+  planet_resonant    caustic(phi=0.7) +1e-10    n= 5 certified 1945330.12752  VBM 1945330.37037  rel.diff +1.25e-07
+  planet_resonant    caustic(phi=0.7) -1e-10    n= 3 certified 356.726640613  VBM 356.726640613  rel.diff -6.98e-14
+  planet_resonant    caustic(phi=2.3) +1e-6     n= 5 certified 28542.82115  VBM 28542.8210916  rel.diff -2.05e-09
+  planet_resonant    caustic(phi=2.3) -1e-6     n= 3 certified 77.3311873638  VBM 77.3311873638  rel.diff -4.61e-14
+  planet_resonant    caustic(phi=2.3) +1e-10    n= 5 certified 2847444.64594  VBM 2847470.61849  rel.diff +9.12e-06
+  planet_resonant    caustic(phi=2.3) -1e-10    n= 3 certified 77.3418945112  VBM 77.3418945112  rel.diff -1.76e-14
+  planet_moon        far from caustics          n= 4 certified 1.59844665501  VBM 1.59844665501  rel.diff +0.00e+00
+  planet_moon        caustic(phi=0.7) +1e-6     n= 6 certified 20056.1318833  VBM 20056.1318833  rel.diff -3.91e-12
+  planet_moon        caustic(phi=0.7) -1e-6     n= 4 certified 365.310975228  VBM 365.310975228  rel.diff -1.96e-13
+  planet_moon        caustic(phi=0.7) +1e-10    n= 6 certified 1968979.39947  VBM 1968978.23669  rel.diff -5.91e-07
+  planet_moon        caustic(phi=0.7) -1e-10    n= 4 certified 365.275733899  VBM 365.275733899  rel.diff -1.76e-14
+  planet_moon        caustic(phi=2.3) +1e-6     n= 6 certified 33478.4759088  VBM 33478.4758662  rel.diff -1.27e-09
+  planet_moon        caustic(phi=2.3) -1e-6     n= 4 certified 97.303608889  VBM 97.303608889  rel.diff +2.77e-14
+  planet_moon        caustic(phi=2.3) +1e-10    n= 6 certified 3339697.08251  VBM 3339677.77741  rel.diff -5.78e-06
+  planet_moon        caustic(phi=2.3) -1e-10    n= 4 certified 97.3161441451  VBM 97.3161441451  rel.diff +3.31e-14
+  two_planets        far from caustics          n= 4 certified 1.59885882303  VBM 1.59885882303  rel.diff -1.39e-16
+  two_planets        caustic(phi=0.7) +1e-6     n= 6 certified 791.79117601  VBM 791.79117601  rel.diff -3.80e-14
+  two_planets        caustic(phi=0.7) -1e-6     n= 8 certified 5754.26931277  VBM 5754.2693126  rel.diff -3.02e-11
+  two_planets        caustic(phi=0.7) +1e-10    n= 6 certified 792.848154381  VBM 792.848154381  rel.diff -6.37e-14
+  two_planets        caustic(phi=0.7) -1e-10    n= 8 certified 495230.292413  VBM 495230.40081  rel.diff +2.19e-07
+  two_planets        caustic(phi=2.3) +1e-6     n= 6 certified 31102.3763852  VBM 31102.3763761  rel.diff -2.93e-10
+  two_planets        caustic(phi=2.3) -1e-6     n= 4 certified 75.9121655985  VBM 75.9121655985  rel.diff +3.76e-14
+  two_planets        caustic(phi=2.3) +1e-10    n= 6 certified 3103767.05615  VBM 3103703.94487  rel.diff -2.03e-05
+  two_planets        caustic(phi=2.3) -1e-10    n= 4 certified 75.9223233861  VBM 75.9223233861  rel.diff -6.74e-14
+Part 2: seeded stress test near caustics
+  300 cases, 300 certified complete
+  offset 1e-4 :  53 cases, max |rel.diff| 7.3e-12, max certified magnification 7.73e+03
+  offset 1e-6 :  59 cases, max |rel.diff| 3.4e-10, max certified magnification 4.25e+05
+  offset 1e-8 :  71 cases, max |rel.diff| 1.5e-07, max certified magnification 1.29e+06
+  offset 1e-10:  52 cases, max |rel.diff| 2.9e-06, max certified magnification 6.96e+06
+  offset 1e-12:  65 cases, max |rel.diff| 5.6e-04, max certified magnification 2.35e+08
+  cases with |rel.diff| > 1e-2 (a missed or spurious image would show here): 0
+worst relative difference: part 1 2.0e-05, part 2 5.6e-04
